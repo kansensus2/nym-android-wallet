@@ -115,7 +115,7 @@ impl Config {
         // however, it changed its API so that it's called on a `PathResolver`.
         // but, to instantiate one here would be a hassle as we don't need those specific functionalities,
         // so let's just recreate tauri's behaviour
-        dirs::config_dir().expect("Failed to get config directory")
+        crate::app_paths::config_dir().expect("Failed to get config directory")
     }
 
     fn config_directory() -> PathBuf {

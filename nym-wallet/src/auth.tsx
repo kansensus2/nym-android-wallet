@@ -2,6 +2,9 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { AppCommon } from './common';
 import { AuthRoutes } from './routes/auth';
+import { startFreshHistory } from './utils/androidBridge';
+
+startFreshHistory();
 
 const AuthApp = () => (
   <AppCommon>

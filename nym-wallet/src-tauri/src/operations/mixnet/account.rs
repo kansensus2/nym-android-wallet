@@ -704,7 +704,7 @@ pub fn get_wallet_storage_paths() -> Result<WalletStoragePaths, BackendError> {
         .to_string_lossy()
         .into_owned();
     let wallet_file = wallet_file_path.to_string_lossy().into_owned();
-    let config_directory = dirs::config_dir()
+    let config_directory = crate::app_paths::config_dir()
         .map(|dir| dir.join(CONFIG_DIR_NAME))
         .ok_or(BackendError::UnknownStorageDirectory)?
         .to_string_lossy()

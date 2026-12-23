@@ -59,7 +59,7 @@ export const TransferModal = ({ onClose }: { onClose: () => void }) => {
       okLabel={state === 'loading' ? 'Transferring..' : 'Transfer'}
       header="Transfer locked tokens"
       subHeader="Transfer locked tokens to balance"
-      sx={{ width: 600 }}
+      sx={{ width: { xs: 'calc(100vw - 32px)', sm: 600 } }}
       onOk={handleTransfer}
       okDisabled={state === 'loading' || !fee || userBalance.tokenAllocation?.spendable === '0'}
       onClose={onClose}

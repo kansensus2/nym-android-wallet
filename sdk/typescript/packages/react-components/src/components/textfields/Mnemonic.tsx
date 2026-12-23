@@ -21,6 +21,8 @@ export const MnemonicInput: FCWithChildren<{
         fullWidth
         multiline={showMnemonic}
         InputLabelProps={{ shrink: true }}
+        // keep on-screen keyboards from suggesting, correcting or capitalising the words
+        inputProps={{ autoComplete: 'off', autoCorrect: 'off', autoCapitalize: 'none', spellCheck: false }}
         sx={{
           'input::-webkit-textfield-decoration-container': {
             alignItems: 'start',

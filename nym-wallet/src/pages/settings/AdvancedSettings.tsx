@@ -51,7 +51,7 @@ const AdvancedSettings = () => {
               <Typography variant="body2" sx={{ color: 'text.secondary' }}>
                 {logViewerOk
                   ? 'Open logs to monitor all actions in the wallet'
-                  : 'The in-app log viewer window is not available on Windows. Run the wallet from a terminal or set RUST_LOG to capture logs on stdout.'}
+                  : 'The in-app log viewer window is not available on this platform.'}
               </Typography>
             </Stack>
             {logViewerOk ? (

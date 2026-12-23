@@ -1,0 +1,19 @@
+{
+  "productName": "Nym Wallet Unofficial",
+  "identifier": "community.nymwallet.android",
+  "app": {
+    "windows": [],
+    "security": {
+      "capabilities": [
+        "mobile-capability"
+      ]
+    }
+  },
+  "bundle": {
+    "createUpdaterArtifacts": false,
+    "android": {
+      "minSdkVersion": 26,
+      "versionCode": 1002025
+    }
+  }
+}

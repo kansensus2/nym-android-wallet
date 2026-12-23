@@ -169,6 +169,10 @@ export const AccountItem = ({
                   }}
                   sx={{
                     fontFamily: 'monospace',
+                    display: 'block',
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    pr: { xs: 7, sm: 0 },
                     cursor: 'pointer',
                     color:
                       theme.palette.mode === 'dark'

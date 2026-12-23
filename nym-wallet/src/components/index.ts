@@ -7,6 +7,7 @@ export * from './LoadingPage';
 export * from './AppSessionLoadingOverlay';
 export * from './Mnemonic';
 export * from './Nav';
+export * from './BottomNav';
 export * from './NetworkSelector';
 export * from './NoClientError';
 export * from './NodeTypeSelector';

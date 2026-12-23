@@ -188,7 +188,7 @@ export const GeneralNymNodeSettings = ({ bondedNode }: { bondedNode: TBondedNymN
         }}
         buttonFullWidth
         sx={{
-          width: '450px',
+          width: { xs: 'calc(100vw - 32px)', sm: '450px' },
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',

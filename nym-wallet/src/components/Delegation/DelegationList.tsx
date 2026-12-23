@@ -346,7 +346,7 @@ export const DelegationList: FCWithChildren<{
             }
             onClose={() => setDelegationItemErrors(undefined)}
           />
-          <Table stickyHeader size="small" sx={{ tableLayout: 'fixed' }}>
+          <Table stickyHeader size="small" sx={{ tableLayout: 'fixed', minWidth: 680 }}>
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 600, py: 1.25, width: '40%' }}>Node</TableCell>

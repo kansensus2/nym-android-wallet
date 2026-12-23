@@ -196,7 +196,7 @@ export const FamilyMembersTable = ({
             border: (t) => `1px solid ${t.palette.divider}`,
           }}
         >
-          <Table size="small" sx={{ tableLayout: 'fixed', '& tbody tr:last-child td': { borderBottom: 'none' } }}>
+          <Table size="small" sx={{ tableLayout: 'fixed', minWidth: 520, '& tbody tr:last-child td': { borderBottom: 'none' } }}>
             <TableHead>
               <TableRow>
                 <TableCell sx={{ fontWeight: 600, py: 1.25, width: NODE_COL_WIDTH }}>Node</TableCell>

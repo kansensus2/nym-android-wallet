@@ -19,7 +19,7 @@ export const AppBar = () => {
         boxShadow: 'none',
         bgcolor: 'transparent',
         backgroundImage: 'none',
-        pt: { xs: 2, md: 3 },
+        pt: { xs: 1, md: 3 },
       }}
     >
       <Toolbar
@@ -37,25 +37,32 @@ export const AppBar = () => {
             maxWidth: CONTENT_RAIL_MAX_WIDTH_WIDE,
             mx: 'auto',
             display: 'flex',
-            justifyContent: 'flex-end',
+            justifyContent: { xs: 'space-between', sm: 'flex-end' },
             alignItems: 'center',
             borderBottom: (theme) => `1px solid ${alpha(theme.palette.divider, 0.55)}`,
             pb: 1.25,
           }}
         >
-          <Stack direction="row" alignItems="center" spacing={1.5} flexWrap="wrap" sx={{ py: 0.5, rowGap: 1 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={{ xs: 0.75, sm: 1.5 }}
+            flexWrap="wrap"
+            sx={{ py: 0.5, rowGap: 1, width: { xs: '100%', sm: 'auto' } }}
+          >
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <MultiAccounts />
             </Box>
             <Box sx={{ display: 'flex', alignItems: 'center' }}>
               <NetworkSelector />
             </Box>
-            <Stack direction="row" spacing={0.5} alignItems="center">
-              <IconButton size="small" onClick={() => navigate('/settings')} sx={{ color: 'text.primary' }}>
+            <Stack direction="row" spacing={0.5} alignItems="center" sx={{ ml: { xs: 'auto !important', sm: undefined } }}>
+              <IconButton aria-label="Settings" size="small" onClick={() => navigate('/settings')} sx={{ color: 'text.primary' }}>
                 <SettingsIcon fontSize="small" />
               </IconButton>
 
               <IconButton
+                aria-label="Log out"
                 size="small"
                 onClick={async () => {
                   await logOut();

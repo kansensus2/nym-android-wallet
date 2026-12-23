@@ -6,11 +6,12 @@ import { alpha } from '@mui/material/styles';
  */
 export const headerControlPillSx: SxProps<Theme> = {
   color: 'text.primary',
-  fontSize: 14,
+  fontSize: { xs: 13, sm: 14 },
+  whiteSpace: 'nowrap',
   textTransform: 'none',
   borderRadius: 999,
-  px: 2.25,
-  py: 1.25,
+  px: { xs: 1.5, sm: 2.25 },
+  py: { xs: 0.75, sm: 1.25 },
   minHeight: 44,
   lineHeight: 1.2,
   border: (theme: Theme) =>

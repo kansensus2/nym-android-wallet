@@ -21,6 +21,8 @@ export const Tabs = ({
   tabIndicatorStyles,
 }: Props) => (
   <MuiTabs
+    variant="scrollable"
+    scrollButtons={false}
     value={selectedTab}
     onChange={onChange}
     sx={{

@@ -19,6 +19,8 @@ export const NymCard: FCWithChildren<{
   borderless?: boolean;
   /** Omit the card header row (use for fully custom headers inside children). */
   hideHeader?: boolean;
+  /** Put a wide `Action` on its own line under the title on phones. */
+  stackActionOnMobile?: boolean;
   /** Preferred: standard DOM test id. `dataTestid` (camelCase) is kept for back-compat. */
   'data-testid'?: string;
   dataTestid?: string;
@@ -33,6 +35,7 @@ export const NymCard: FCWithChildren<{
   noPadding,
   borderless,
   hideHeader,
+  stackActionOnMobile,
   children,
   dataTestid,
   'data-testid': dataTestidAttr,
@@ -58,7 +61,10 @@ export const NymCard: FCWithChildren<{
           p: 3,
           color: (theme: Theme) => theme.palette.text.primary,
           '& .MuiCardHeader-title h5': { fontSize: '1.25rem' },
+          '& .MuiCardHeader-content': { minWidth: 0 },
+          ...(stackActionOnMobile && { flexWrap: { xs: 'wrap', sm: 'nowrap' }, rowGap: 1.5 }),
           '& .MuiCardHeader-action': {
+            ...(stackActionOnMobile && { flexBasis: { xs: '100%', sm: 'auto' }, wordBreak: 'break-all' }),
             alignSelf: 'center',
             m: 0,
           },

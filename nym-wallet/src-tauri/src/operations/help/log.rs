@@ -1,6 +1,8 @@
 use crate::error::BackendError;
 use crate::platform_constants::SECONDARY_LOG_WEBVIEW_SUPPORTED;
+#[cfg(all(desktop, not(target_os = "windows")))]
 use crate::webview_theme::NYM_WALLET_WEBVIEW_BG;
+#[cfg(all(desktop, not(target_os = "windows")))]
 use tauri::webview::PageLoadEvent;
 use tauri::Manager;
 
@@ -21,13 +23,13 @@ pub fn help_log_toggle_window(app_handle: tauri::AppHandle) -> Result<(), Backen
         return Ok(());
     }
 
-    #[cfg(target_os = "windows")]
+    #[cfg(any(mobile, target_os = "windows"))]
     {
-        log::info!("Log viewer window is disabled on Windows; use stdout or RUST_LOG.");
+        log::info!("Log viewer window is disabled on this platform; use stdout or RUST_LOG.");
         return Ok(());
     }
 
-    #[cfg(not(target_os = "windows"))]
+    #[cfg(all(desktop, not(target_os = "windows")))]
     {
         log::info!("Creating log window...");
         match tauri::WebviewWindowBuilder::new(

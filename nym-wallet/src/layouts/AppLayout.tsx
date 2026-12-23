@@ -3,7 +3,7 @@ import { NymWordmark } from '@nymproject/react/logo/NymWordmark';
 import { Box, Divider, Stack, Typography } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import { AppContext } from 'src/context';
-import { AppBar, AppSessionLoadingOverlay, Nav } from '../components';
+import { AppBar, AppSessionLoadingOverlay, Nav, BottomNav } from '../components';
 
 export const ApplicationLayout: FCWithChildren = ({ children }) => {
   const { isLoading, loadingPresentation, loadingOverlayTitle, loadingOverlaySubtitle, appVersion } =
@@ -84,7 +84,7 @@ export const ApplicationLayout: FCWithChildren = ({ children }) => {
             display: 'flex',
             flexDirection: 'column',
             px: { xs: 2, md: 3, xl: 4 },
-            pb: { xs: 3, md: 4 },
+            pb: { xs: 0, lg: 4 },
           }}
         >
           <AppBar />
@@ -100,6 +100,7 @@ export const ApplicationLayout: FCWithChildren = ({ children }) => {
           >
             {children}
           </Box>
+          <BottomNav />
         </Box>
       </Box>
     </>

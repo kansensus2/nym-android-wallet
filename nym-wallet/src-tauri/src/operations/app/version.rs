@@ -3,8 +3,22 @@
 
 use crate::error::BackendError;
 use nym_wallet_types::app::AppVersion;
+#[cfg(desktop)]
 use tauri_plugin_updater::UpdaterExt;
 
+/// Mobile builds are updated by installing a new package, so there is no updater to ask.
+#[cfg(mobile)]
+#[tauri::command]
+pub async fn check_version(handle: tauri::AppHandle) -> Result<AppVersion, BackendError> {
+    let current_version = handle.package_info().version.to_string();
+    Ok(AppVersion {
+        current_version: current_version.clone(),
+        latest_version: current_version,
+        is_update_available: false,
+    })
+}
+
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn check_version(handle: tauri::AppHandle) -> Result<AppVersion, BackendError> {
     log::info!(">>> Getting app version info");

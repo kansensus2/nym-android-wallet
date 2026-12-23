@@ -3,6 +3,7 @@ use tauri::Manager;
 use crate::error::BackendError;
 use crate::webview_theme::NYM_WALLET_WEBVIEW_BG;
 
+#[cfg(desktop)]
 struct WindowGeometry {
     inner_width: f64,
     inner_height: f64,
@@ -10,6 +11,7 @@ struct WindowGeometry {
     outer_y: f64,
 }
 
+#[cfg(desktop)]
 fn capture_window_geometry(app_handle: &tauri::AppHandle, label: &str) -> Option<WindowGeometry> {
     let window = app_handle.get_webview_window(label)?;
     let scale_factor = window.scale_factor().ok()?;
@@ -40,6 +42,7 @@ pub async fn create_auth_window(app_handle: tauri::AppHandle) -> Result<(), Back
     create_window(app_handle, "main", "index.html", "nymWalletApp").await
 }
 
+#[cfg(desktop)]
 async fn create_window(
     app_handle: tauri::AppHandle,
     new_window_label: &str,
@@ -96,4 +99,44 @@ async fn create_window(
     }
 
     Ok(())
+}
+
+/// Label of the only window on mobile.
+#[cfg(mobile)]
+const MOBILE_WINDOW_LABEL: &str = "main";
+
+/// Mobile has one window, created from the config after the storage paths are known.
+#[cfg(mobile)]
+pub(crate) fn create_initial_mobile_window(app_handle: &tauri::AppHandle) -> tauri::Result<()> {
+    tauri::WebviewWindowBuilder::new(
+        app_handle,
+        MOBILE_WINDOW_LABEL,
+        tauri::WebviewUrl::App("index.html".into()),
+    )
+    .background_color(NYM_WALLET_WEBVIEW_BG)
+    .use_https_scheme(true)
+    .build()?;
+    Ok(())
+}
+
+/// Instead of swapping windows, mobile loads the other page in the same webview. `replace` keeps the
+/// page being left out of the back stack.
+#[cfg(mobile)]
+async fn create_window(
+    app_handle: tauri::AppHandle,
+    _new_window_label: &str,
+    new_window_url: &str,
+    _try_close_window_label: &str,
+) -> Result<(), BackendError> {
+    let window = app_handle
+        .get_webview_window(MOBILE_WINDOW_LABEL)
+        .ok_or(BackendError::NewWindowError)?;
+    // the sign-in routes are matched against the path and start at `/`, which serves `index.html`
+    let page = new_window_url.trim_start_matches("index.html");
+    window
+        .eval(format!("window.location.replace('/{page}')"))
+        .map_err(|err| {
+            log::error!("Unable to load {new_window_url}: {err}");
+            BackendError::NewWindowError
+        })
 }

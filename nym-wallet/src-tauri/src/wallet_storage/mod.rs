@@ -50,7 +50,7 @@ fn get_storage_directory() -> Result<PathBuf, BackendError> {
     // however, it changed its API so that it's called on a `PathResolver`.
     // but, to instantiate one here would be a hassle as we don't need those specific functionalities,
     // so let's just recreate tauri's behaviour
-    dirs::data_local_dir()
+    crate::app_paths::data_local_dir()
         .map(|dir| dir.join(STORAGE_DIR_NAME))
         .ok_or(BackendError::UnknownStorageDirectory)
 }

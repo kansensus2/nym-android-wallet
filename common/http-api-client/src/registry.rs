@@ -26,6 +26,13 @@ pub fn default_builder() -> ReqwestClientBuilder {
 
     let mut b = ReqwestClientBuilder::new();
 
+    // reqwest's default certificate verifier calls into Java on Android and panics unless the app
+    // has initialised it over JNI, so use the bundled Mozilla roots there instead
+    #[cfg(target_os = "android")]
+    {
+        b = b.tls_backend_preconfigured((*crate::tls::rustls_client_config()).clone());
+    }
+
     #[cfg(feature = "debug-inventory")]
     let mut test_client = ReqwestClientBuilder::new();
 

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
 import { AppRoutes } from './routes/app';
 import { AppCommon } from './common';
+import { startFreshHistory } from './utils/androidBridge';
 
 /** Tauri may keep the document at `/` while still serving the main bundle; `BrowserRouter` + `/balance` then points at a non-existent path and the content pane stays blank until navigation. Hash history keeps the asset URL stable. */
 function seedMainWalletHashToBalance() {
@@ -17,6 +18,7 @@ function seedMainWalletHashToBalance() {
 }
 
 seedMainWalletHashToBalance();
+startFreshHistory();
 
 const MainApp = () => (
   <AppCommon Router={HashRouter}>

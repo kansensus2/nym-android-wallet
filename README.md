@@ -3,6 +3,8 @@ Copyright 2020 - Nym Technologies SA <contact@nymtech.net>
 SPDX-License-Identifier: Apache-2.0
 -->
 
+> **Unofficial fork.** The `android-port` branch adds a community Android build of Nym Wallet. It is not affiliated with Nym Technologies SA and has not been audited. See [nym-wallet/ANDROID.md](nym-wallet/ANDROID.md) (русский / English).
+
 ## The Nym Privacy Platform
 
 The platform is composed of multiple Rust crates. Top-level executable binary crates include:

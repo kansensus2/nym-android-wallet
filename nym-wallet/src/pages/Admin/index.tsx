@@ -22,7 +22,7 @@ const AdminForm: FCWithChildren<{
 
   return (
     <FormControl fullWidth>
-      <Box sx={{ padding: [3, 5], maxWidth: 700, minWidth: 400 }}>
+      <Box sx={{ padding: [3, 5], maxWidth: 700, minWidth: { xs: 0, sm: 400 } }}>
         <Grid container spacing={3}>
           <Grid item xs={12}>
             <TextField

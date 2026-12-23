@@ -5,7 +5,7 @@ import { AppVersion, ThemeSwitcher } from '../../components/Settings';
 const GeneralSettings = () => (
   <Box pb={3}>
     <Stack
-      direction="row"
+      direction={{ xs: 'column', sm: 'row' }}
       justifyContent="space-between"
       alignItems="flex-start"
       gap={2}
@@ -22,7 +22,7 @@ const GeneralSettings = () => (
       </Box>
     </Stack>
     <Divider />
-    <Stack direction="row" justifyContent="space-between" padding={3}>
+    <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" gap={2} padding={3}>
       <Stack direction="column" gap={1}>
         <Typography variant="h6">Theme</Typography>
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>

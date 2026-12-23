@@ -148,7 +148,13 @@ const SelectValidator = () => {
 
   return (
     <Box>
-      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" padding={3} gap={2}>
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        justifyContent="space-between"
+        alignItems="flex-start"
+        padding={3}
+        gap={2}
+      >
         <Stack direction="column" gap={1} sx={{ minWidth: 0 }}>
           <Typography variant="h6">Change validator</Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.5 }}>

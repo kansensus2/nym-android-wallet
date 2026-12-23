@@ -6,6 +6,9 @@ import { AppContext } from '../../context';
 import { checkVersion } from '../../requests';
 import { Console } from '../../utils/console';
 
+/** The Android build has no updater: new versions are installed as a package. */
+const canSelfUpdate = !/Android/i.test(navigator.userAgent);
+
 const AppVersion = () => {
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const { appVersion } = useContext(AppContext);
@@ -45,9 +48,11 @@ const AppVersion = () => {
         </Typography>
         <Typography fontWeight={600}>{`Nym Wallet v${appVersion}`}</Typography>
       </Stack>
-      <Button variant="outlined" size="small" onClick={() => updateCheck()}>
-        Check for updates
-      </Button>
+      {canSelfUpdate && (
+        <Button variant="outlined" size="small" onClick={() => updateCheck()}>
+          Check for updates
+        </Button>
+      )}
       {updateAvailable && (
         <Button variant="contained" size="small" onClick={() => updateHandler()}>
           Download update

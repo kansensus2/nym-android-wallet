@@ -62,6 +62,7 @@ export const BalanceCard = ({
       subheader="Your primary spendable NYM balance"
       dataTestid="check-balance"
       borderless
+      stackActionOnMobile
       Action={clientAddress && <ClientAddress address={clientAddress} withCopy showEntireAddress />}
       sx={{
         backgroundColor: 'background.paper',
