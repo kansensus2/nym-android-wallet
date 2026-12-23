@@ -14,7 +14,8 @@
 | Создание и подтверждение фразы | да | не проверено |
 | Вход по фразе, баланс в основной сети | да | не проверено |
 | Вкладки Delegation, Bonding, Family; выход | да | не проверено |
-| Отправка NYM, делегирование, бондинг | не проверено | не проверено |
+| Отправка NYM в основной сети | не проверено | да (сборка r3) |
+| Делегирование, бондинг | не проверено | не проверено |
 | Сохранение кошелька и вход по паролю | не проверено | не проверено |
 
 ## Установка
@@ -63,7 +64,8 @@ Based on [`nymtech/nym`](https://github.com/nymtech/nym) at commit `053a6e54c18c
 | Creating and confirming a mnemonic | yes | not tested |
 | Mnemonic sign-in, mainnet balance | yes | not tested |
 | Delegation, Bonding, Family tabs; sign-out | yes | not tested |
-| Sending NYM, delegating, bonding | not tested | not tested |
+| Sending NYM on mainnet | not tested | yes (build r3) |
+| Delegating, bonding | not tested | not tested |
 | Saving a wallet and password sign-in | not tested | not tested |
 
 ## Installing
