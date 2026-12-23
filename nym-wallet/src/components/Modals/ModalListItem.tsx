@@ -36,14 +36,26 @@ export const ModalListItem: FCWithChildren<{
       </Stack>
     ) : (
       <Stack direction="row" justifyContent="space-between" alignItems="center" gap={1}>
-        <Typography fontSize="smaller" fontWeight={fontWeight} sx={{ color: 'text.primary', fontSize: 14 }}>
+        <Typography
+          fontSize="smaller"
+          fontWeight={fontWeight}
+          sx={{ color: 'text.primary', fontSize: 14, flexShrink: 0, maxWidth: '60%' }}
+        >
           {label}
         </Typography>
         {value ? (
           <Typography
             fontSize="smaller"
             fontWeight={fontWeight}
-            sx={{ color: 'text.primary', fontSize: fontSize || 14, textAlign: 'right', ...sxValue }}
+            sx={{
+              color: 'text.primary',
+              fontSize: fontSize || 14,
+              textAlign: 'right',
+              // addresses and keys have no spaces: wrap them so they can be checked in full
+              minWidth: 0,
+              overflowWrap: 'anywhere',
+              ...sxValue,
+            }}
           >
             {value}
           </Typography>

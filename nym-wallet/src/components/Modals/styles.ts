@@ -5,6 +5,7 @@ export const modalStyle = {
   transform: 'translate(-50%, -50%)',
   width: { xs: 'calc(100vw - 32px)', sm: 600 },
   maxHeight: 'calc(100vh - 32px)',
+  maxWidth: 'calc(100vw - 32px)',
   overflowY: 'auto' as 'auto',
   boxSizing: 'border-box' as 'border-box',
   bgcolor: 'background.paper',

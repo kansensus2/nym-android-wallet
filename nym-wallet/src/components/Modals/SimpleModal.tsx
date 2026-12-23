@@ -72,6 +72,8 @@ export const SimpleModal: FCWithChildren<{
         sx={{
           border: (t) => `1px solid ${t.palette.nym.nymWallet.modal.border}`,
           ...modalStyle,
+          display: 'flex',
+          flexDirection: 'column',
           ...(dense ? { p: 3, borderRadius: '12px' } : {}),
           ...(accent === 'primary'
             ? {
@@ -81,15 +83,21 @@ export const SimpleModal: FCWithChildren<{
           ...sx,
         }}
       >
-        {displayErrorIcon && <ErrorOutline color="error" sx={{ mb: dense ? 2 : 3 }} />}
+        {displayErrorIcon && (
+          <Box sx={{ flexShrink: 0 }}>
+            <ErrorOutline color="error" sx={{ mb: dense ? 2 : 3 }} />
+          </Box>
+        )}
         {displayInfoIcon && (
-          <InfoOutlinedIcon sx={{ mb: 2, color: (theme) => theme.palette.nym.nymWallet.text.blue }} />
+          <Box sx={{ flexShrink: 0 }}>
+            <InfoOutlinedIcon sx={{ mb: 2, color: (theme) => theme.palette.nym.nymWallet.text.blue }} />
+          </Box>
         )}
         <Stack
           direction="row"
           justifyContent={headerCentered ? 'center' : 'space-between'}
           alignItems="center"
-          sx={headerCentered ? { position: 'relative', width: '100%' } : undefined}
+          sx={{ flexShrink: 0, ...(headerCentered ? { position: 'relative', width: '100%' } : {}) }}
         >
           {typeof header === 'string' ? (
             <Typography
@@ -132,6 +140,7 @@ export const SimpleModal: FCWithChildren<{
             sx={{
               color: 'text.secondary',
               lineHeight: 1.45,
+              flexShrink: 0,
               ...(headerCentered ? { textAlign: 'center' } : {}),
               ...subHeaderStyles,
             }}
@@ -140,7 +149,25 @@ export const SimpleModal: FCWithChildren<{
           </Typography>
         ) : null}
 
-        {children}
+        {/* Only the content scrolls, so the buttons stay on screen on a phone or above its keyboard.
+            The negative margins leave room for outlines and floating labels at the edges. */}
+        <Box
+          sx={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'inherit',
+            alignSelf: 'stretch',
+            minHeight: 0,
+            overflowY: 'auto',
+            mx: -1,
+            px: 1,
+            mt: -1,
+            pt: 1,
+            '& > *': { flexShrink: 0 },
+          }}
+        >
+          {children}
+        </Box>
 
         {(onOk || onBack) && (
           <Box
@@ -148,6 +175,7 @@ export const SimpleModal: FCWithChildren<{
               display: 'flex',
               alignItems: 'center',
               gap: 2,
+              flexShrink: 0,
               mt: dense ? 1.5 : 2,
               width: buttonFullWidth ? '100%' : null,
             }}

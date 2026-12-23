@@ -31,7 +31,7 @@ export const ReceiveModal = ({ onClose }: { onClose: () => void }) => {
           maxWidth: '480px',
         },
       }}
-      subHeaderStyles={{ mb: 0, px: 3, pt: 0.5 }}
+      subHeaderStyles={{ mb: 0, px: { xs: 0, sm: 3 }, pt: 0.5 }}
     >
       <Stack
         gap={3}

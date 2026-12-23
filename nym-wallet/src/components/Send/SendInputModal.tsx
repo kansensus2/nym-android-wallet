@@ -249,10 +249,10 @@ export const SendInputModal = ({
       okLabel="Next"
       onOk={async () => onNext()}
       okDisabled={!isValid || !memoIsValid || !feeAmountIsValid || !addressIsValid || noAccount}
-      subHeaderStyles={{ mb: 0, px: 3, pt: 0.5 }}
+      subHeaderStyles={{ mb: 0, px: { xs: 0, sm: 3 }, pt: 0.5 }}
       sx={{
         maxWidth: '480px',
-        width: '100%',
+        width: { xs: 'calc(100vw - 32px)', sm: '100%' },
         borderRadius: '20px',
         overflow: 'hidden',
         boxShadow: theme.palette.nym.nymWallet.shadows.strong,
@@ -260,7 +260,7 @@ export const SendInputModal = ({
       }}
       backdropProps={backdropProps}
     >
-      <Stack gap={3} sx={{ px: 3, pb: 3, pt: 0 }}>
+      <Stack gap={3} sx={{ px: { xs: 0, sm: 3 }, pb: { xs: 1, sm: 3 }, pt: { xs: 2, sm: 0 } }}>
         {noAccount && (
           <Alert severity="warning">
             To start staking, sending or operating on the NYM network, you first need to get native NYM tokens.
